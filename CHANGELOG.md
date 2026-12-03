@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.1] - 2026-12-03
+
+### Added
+- **Structured, PII-Safe SDK Logging**: Added `MetricLogLevel` (`.none`, `.error`, `.warning`, `.info`, `.debug`), `MetricLogCategory`, and optional `MetricLogHandler` on `MetricSDKConfiguration` backed by Apple's unified logging (`os.Logger` under subsystem `africa.metric.MetricSDK`).
+- **Step-by-Step Lifecycle Breadcrumbs**: Instrumented SDK initialization, token verification, capture mode/engine selection (`IDLive`, `OZ`, `iProov`, `OS`), initiation, upload/IAD liveness check, status polling, and completion with sanitized, zero-PII messages (`.info` default).
+- **Logging & PII Safety Unit Tests**: Added `MetricLoggerTests` verifying log level filtering, URL query-string stripping, outcome payload redaction, thread safety, and end-to-end PII/credential non-leakage.
+
+### Removed
+- **Raw Network Response Dumps**: Removed all raw `NETWORK API RESPONSE`, `FORM DATA API RESPONSE`, and `CHECK CAPTURE LIVENESS RESPONSE` console prints (URLs with query tokens and raw JSON/PII) as well as stray debug `print(...)` statements across the SDK.
+
+### Fixed
+- **Legacy NFC Logger Defaults & Thread Safety**: Defaulted legacy NFC `Log.logLevel` to `.none`, prevented `PassportReader.init` from resetting `Log.logLevel` back to `.info`, and synchronized `Log`'s shared `DateFormatter` and stored log buffer.
+
+---
+
 ## [1.3.0] - 2026-12-02
 
 ### Added
