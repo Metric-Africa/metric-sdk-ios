@@ -31,12 +31,12 @@ Integration is primarily supported and recommended via **Swift Package Manager**
 
 1. In Xcode, navigate to **File > Add Package Dependencies...**
 2. Enter the repository URL: `https://github.com/Metric-Africa/metric-sdk-ios.git`
-3. Set the **Dependency Rule** to **Up to Next Major Version** with `1.2.2` (or choose **Exact Version** to pin a release), then click **Add Package**.
+3. Set the **Dependency Rule** to **Up to Next Major Version** with `1.3.0` (or choose **Exact Version** to pin a release), then click **Add Package**.
 4. When prompted to choose package products, select **`MetricSDKSPM`** and add it to your app target.
 5. Import the SDK in your code as `import MetricSDK`.
 
 > [!NOTE]
-> `MetricSDKSPM` is only the name of the package product shown in Xcode. Your code still uses `import MetricSDK`. The iProov and OZ Liveness dependencies are resolved and embedded automatically; no extra steps are needed.
+> `MetricSDKSPM` is only the name of the package product shown in Xcode. Your code still uses `import MetricSDK`. The iProov, OZ Liveness, and IDLiveFace dependencies are resolved and embedded automatically; no extra steps are needed.
 
 ---
 
