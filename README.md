@@ -84,6 +84,11 @@ The Metric iOS SDK depends on the following libraries:
 
 ## Initializing the SDK
 
+> [!WARNING]
+> **Do not hardcode your `clientKey` or `secretKey` in source files or commit them to version control.**
+> - **Best practice:** Fetch your Metric credentials from your own authenticated backend at runtime (e.g., alongside your verification token) and call `Metric.initialize(clientKey:secretKey:environment:)` before launching verification. This keeps keys out of both Git and the compiled `.ipa`, and lets you rotate keys without an App Store release. `MetricSDK` holds credentials strictly in memory for the current session.
+> - **Minimum alternative:** Inject keys via your CI/CD pipeline (such as untracked `.xcconfig` files or build-time secrets). Note that build-time keys are still embedded in the shipped `.ipa` and require an app update to rotate.
+
 ### SwiftUI Setup
 Import `MetricSDK` and initialize the SDK using your developer API credentials within your `App` struct's initializer:
 

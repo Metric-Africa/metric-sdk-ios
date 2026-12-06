@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.2] - 2026-12-06
+
+### Changed
+- **Documentation**: Added an API credential security warning to the README and the Example app. Clients are advised not to hardcode `clientKey` / `secretKey` in source or version control, to fetch them from their authenticated backend at runtime (best practice), or at minimum to inject them via CI/CD build-time secrets (noting these remain embedded in the shipped IPA).
+
+---
+
 ## [1.3.1] - 2026-12-03
 
 ### Added
